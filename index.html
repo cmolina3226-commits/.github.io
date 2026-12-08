@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camilo Molina · Portfolio</title>
+<meta name="description" content="Camilo Molina is a multidisciplinary artist working in painting, sculpture and photography.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="cover.webp">
+<link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Inter:wght@400;500&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, quiet, gallery-like. IDEA: an artist's portfolio binder, turned page by page.
+   PICTURE: each artwork alone on a cream sheet. COLOUR and TYPE: cream paper on void black, violet chapter marks;
+   Tenor Sans (Optima-style) headings, Inter body, Courier Prime captions. LAYOUT: two-page spreads, one page on phones. */
+:root{color-scheme:dark;--desk:#0B0A0C;--paper:#F6EDD9;--edge:#E6D8BA;--ink:#1A1418;--muted:#5E525A;--rule:#B8AC9E;--violet:#7B2F8C;--flesh:#E8B49A}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--desk);color:#EDE6DA;font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+button,a{font:inherit}
+:focus-visible{outline:3px solid var(--flesh);outline-offset:3px}
+</style>
+</head>
+<body>
+<style>
+.top{max-width:1140px;margin:0 auto;padding:24px 20px 0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.brand{font:400 20px 'Tenor Sans',sans-serif;color:#EDE6DA;text-decoration:none}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.pill{min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid #5A4E58;background:transparent;color:#EDE6DA;font-family:'Courier Prime',monospace;font-size:15px;cursor:pointer}
+.pill.solid{background:var(--flesh);border-color:var(--flesh);color:var(--desk)}
+.pill:disabled{opacity:.35;cursor:default}
+.book{max-width:1140px;margin:28px auto 0;padding:0 20px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
+.page{cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;flex:1 1 440px;max-width:560px;min-height:780px;background:var(--paper);color:var(--ink);border:1px solid var(--edge);box-shadow:0 30px 60px rgba(0,0,0,.55);padding:28px 40px;display:flex;flex-direction:column;gap:20px;position:relative;animation:turn .35s ease}
+@keyframes turn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.page.l{border-radius:6px 0 0 6px}.page.r{border-radius:0 6px 6px 0}.page.s{border-radius:6px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;font:13px 'Courier Prime',monospace;color:var(--muted)}
+.back{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--rule);background:#FBF5E8;color:var(--ink);font:13px 'Courier Prime',monospace;cursor:pointer}
+.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;font:13px 'Courier Prime',monospace;color:var(--muted)}
+.page.r .foot{flex-direction:row-reverse}
+.num{font-size:14px;color:var(--ink)}
+.footmail{border:0;background:none;padding:12px 0;margin:-12px 0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
+.footmail:hover{color:var(--violet)}
+.kick{margin:0;font:16px 'Courier Prime',monospace;color:var(--violet)}
+h1,h2{font-family:'Tenor Sans',sans-serif;font-weight:400;letter-spacing:0;margin:0;line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(40px,6vw,52px)}
+h3{margin:0;font:700 14px 'Courier Prime',monospace;color:var(--violet)}
+.opener .kick{margin-top:100px}
+.pcenter{flex:1;justify-content:center}.pcenter .kick{margin-top:0}
+.plate.sm{height:340px}
+.plate{width:100%;height:440px;display:flex;align-items:center;justify-content:center}
+.plate img{max-width:100%;max-height:100%;object-fit:contain;display:block;cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(11,10,12,.96);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:64px 16px 28px;cursor:zoom-out}
+.lb[hidden]{display:none}
+.lb img{max-width:100%;max-height:calc(100vh - 150px);object-fit:contain}
+.lb p{margin:0;max-width:640px;color:#EDE6DA;font:14px/1.5 'Courier Prime',monospace;text-align:center}
+.lbx{position:absolute;top:12px;right:12px;min-width:44px;min-height:44px;border-radius:999px;border:1px solid #5A4E58;background:transparent;color:#EDE6DA;font-size:18px;cursor:pointer}
+.cap{text-align:center;font-family:'Tenor Sans',sans-serif;font-size:17px;line-height:1.5}
+.desc{margin:0 auto;max-width:420px;text-align:center;font-size:15px;line-height:1.6;color:#3A3036}
+.pl{text-align:center;font:13px 'Courier Prime',monospace;color:var(--muted)}
+.tocgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,auto);grid-auto-flow:column;column-gap:28px;margin-top:8px}
+.ti{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:44px;padding:14px 0;border:0;border-bottom:1px solid var(--rule);background:none;color:var(--ink);text-align:left;cursor:pointer}
+.ti:hover .tt{color:var(--violet)}
+.tn{font:15px 'Tenor Sans',sans-serif;color:var(--muted)}
+.tt{font:19px/1.25 'Tenor Sans',sans-serif}
+.td{font-size:13px;line-height:1.4;color:var(--muted)}
+.toctitle{margin-top:auto;padding-top:32px;display:flex;flex-direction:column;font-family:'Tenor Sans',sans-serif;text-transform:uppercase;line-height:1;letter-spacing:.01em}
+.toctitle span:first-child{font-size:30px}.toctitle span:last-child{font-size:clamp(44px,7vw,60px)}
+.tocgrid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;align-items:start;margin-top:8px}
+.tocgrid2 .g-a{grid-column:1;grid-row:1}.tocgrid2 .g-b{grid-column:1;grid-row:2}.tocgrid2 .g-c{grid-column:1;grid-row:3}.tocgrid2 .g-d{grid-column:1;grid-row:4}
+.tport{grid-column:2;grid-row:1/5;display:flex;flex-direction:column}
+.tport>.ti{width:100%}
+.tsubs{display:flex;flex-direction:column;margin-left:6px;padding-left:14px;border-left:1px solid var(--violet)}
+.tsubs .ti{width:100%;padding:11px 0}.tsubs .tt{font-size:17px}.tsubs .tn{font-size:13px}
+.tocgrid2>.ti{width:100%}
+@media(max-width:420px){.tocgrid2{grid-template-columns:1fr}.tocgrid2>*{grid-column:auto!important;grid-row:auto!important}}
+.sgrp{margin:10px 0 6px;font:16px 'Tenor Sans',sans-serif;color:var(--ink)}
+.sheetwrap{flex:1;display:flex;align-items:center}
+.sheet{width:100%;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.sth{width:calc((100% - (var(--c) - 1) * 12px) / var(--c));padding:0;border:0;background:none;cursor:pointer;aspect-ratio:1;overflow:hidden;border-radius:2px}
+.sth img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .2s}
+.sth:hover img,.sth:focus-visible img{transform:scale(1.05)}
+.pf button{align-items:center}
+.pfimg{width:76px;height:76px;object-fit:cover;flex:none;border-radius:2px}
+.toc button{display:flex;align-items:baseline;gap:10px;width:100%;min-height:44px;padding:8px 0;border:0;border-bottom:1px dotted var(--rule);background:none;color:var(--ink);font-size:17px;text-align:left;cursor:pointer}
+.toc .n{font-family:'Courier Prime',monospace;color:var(--violet);min-width:56px}
+.toc .t{flex:1}.toc .p{font-family:'Courier Prime',monospace}
+.toc .sub{padding-left:24px}.toc .main .t{font-weight:600}
+.center{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.center p{margin:0;max-width:420px}
+.cv{display:flex;flex-direction:column;gap:6px;padding-top:10px;border-top:1px dotted var(--rule)}
+.cv p{margin:0;font-size:15px;line-height:1.55}
+.links a{display:flex;justify-content:space-between;gap:12px;min-height:44px;align-items:center;border-bottom:1px dotted var(--rule);color:var(--ink);text-decoration:none;font-size:18px}
+.form{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.form label{display:flex;flex-direction:column;gap:4px;font:13px 'Courier Prime',monospace;color:var(--muted)}
+.form input,.form textarea{font:16px Inter,sans-serif;color:var(--ink);background:#FBF5E8;border:1px solid var(--rule);border-radius:10px;padding:10px 12px;min-height:44px;resize:vertical}
+.form input:focus,.form textarea:focus{outline:2px solid var(--violet);outline-offset:1px}
+.send{align-self:flex-start;min-height:44px;padding:10px 22px;border:0;border-radius:999px;background:var(--ink);color:#F6EDD9;font:500 16px Inter,sans-serif;cursor:pointer}
+.note{margin:0;font-size:14px;color:var(--muted)}
+.sale{display:flex;flex-direction:column}
+.srow{display:flex;align-items:center;gap:14px;padding:10px 0;border-bottom:1px dotted var(--rule)}
+.srow img{width:64px;height:64px;object-fit:cover;flex:none;cursor:zoom-in}
+.sinfo{flex:1}.stitle{font-family:'Tenor Sans',sans-serif;font-weight:400;font-size:16px;font-size:15px;line-height:1.3}.smeta{font:13px 'Courier Prime',monospace;color:var(--muted)}
+.sbuy{text-align:right;flex:none}.sprice{font:400 17px 'Tenor Sans',sans-serif}
+.sbuy a{display:inline-block;min-height:32px;padding:6px 0;font-size:14px;color:var(--violet)}
+.links a span:first-child{font-family:'Courier Prime',monospace;color:var(--muted)}
+.nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px;padding:28px 20px 48px;font-family:'Courier Prime',monospace;color:#CFC6BA}
+@media(max-width:600px){.page{padding:22px;min-height:0}.plate,.plate.sm{height:auto;max-height:70vh}.opener .kick{margin-top:40px}}
+</style>
+<header class="top">
+<a class="brand" href="#p0">Camilo Molina · a portfolio</a>
+<div class="btns">
+<button class="pill" type="button" data-go="1">Contents</button>
+<button class="pill solid" type="button" data-contact="1">Contact</button>
+</div>
+</header>
+<main id="book" class="book" aria-live="polite"></main>
+<div id="lb" class="lb" hidden role="dialog" aria-modal="true" aria-label="Enlarged artwork"><button type="button" class="lbx" aria-label="Close enlarged view">✕</button><img id="lbimg" alt=""><p id="lbcap"></p></div>
+<nav class="nav" aria-label="Page turning">
+<button class="pill" type="button" id="prev">← Previous page</button>
+<span id="where"></span>
+<span style="flex-basis:100%;text-align:center;font-size:13px;color:#9A8F96">Tap an artwork to see it larger. Tap the right side of a page to turn forward, the left side to go back, or swipe.</span>
+<button class="pill solid" type="button" id="next">Next page →</button>
+</nav>
+<script>
+{
+const EMAIL='camilomolina164@gmail.com', IG='siestamolina';
+// To have messages delivered straight to the inbox, paste a form endpoint here (for example a free Formspree form URL).
+const FORM_ENDPOINT='';
+const paint=[
+['01','2020','It’s a celebration! (Look how far you’ve come)','48 × 48 inches','Pink laughing teardrop figure among red spheres on blue','$800'],
+['02','2021','Untitled','24 × 24 inches','Red moon face with tears among blue drips and clouds','$250'],
+['03','2022','Burning Hearts (and Bright Butterflies)','8 × 16 inches','Glowing orange blob figures with white butterflies','$200'],
+['04','2022','You Can Try to Run (but It Loves the Chase)','16 × 8 inches','Crowd of lavender blob figures with dark eyes','$200'],
+['05','2022','Sleepy Boy','14 × 11 inches','Blue yawning puppy among blue teardrops','$200'],
+['06','2023','I Haven’t Seen Light in a While (Hasn’t Been Bright in a While)','16 × 8 inches','Green blob figures circling a small white light','$200'],
+['07','2021','The Unfortunate Adventures of House of Bhing','36 × 48 inches','House of painted panels surrounded by teardrop spirits','$500'],
+['08','2024','Big Feelings (Haunted by Its Own Lack of Trust)','36 × 36 inches','Black blob figures with white eyes in grey mist','$600'],
+['09','2026','Stay Open (I Know You’re Fading)','36 × 36 inches','White blob figures with sleepy blue eyes','$600']];
+const sculpt=[
+['02','Soft Ache','Beeswax','2025','Beeswax hands reaching out of a melting pool of wax','A meditation on cherishing the past without becoming its prisoner. Hands rise from and dissolve into beeswax, holding the tension between acceptance and lasting fondness, and the quiet difficulty of letting go.'],
+['03','Foundation Block','Foam board, concrete, soil','2025','Rough concrete cube with a dark window','A site-specific work referencing El Campo Santo, the historic cemetery in San Diego’s Old Town, where the city laid concrete roads over burial grounds. Built from foam board, concrete and soil, it considers what lies beneath paved surfaces, and the impossibility of burying history.'],
+['01','One Last Semester','Expanding foam, chicken wire','2026','Large green mound of expanding foam with drooping organic forms','Rooted in school horror, the piece imagines a swamp creature spilling out of a backpack: the weight and dread of student life given a living, overgrown form.'],
+['04','The Things I Carry','Latex','2026','Three flesh-toned latex teardrop forms hanging from rope','Three latex forms hang heavy from rope, embodying guilt and regret held too long, and the way that carried weight drags on the body until it begins to do harm.']];
+const M=[{t:'cover'},{t:'toc',h:'Camilo Molina · Contents'}];
+const toLeft=()=>{if(M.length%2===0)M.push({t:'blank'})};
+const AB=M.length;M.push({t:'about',h:'Chapter I · About me'},{t:'about2',h:'Chapter I · About me'});
+const CVP=M.length;M.push({t:'stmt',h:'Chapter II · Artist statement'},{t:'cv',h:'Chapter II · CV'},{t:'cv2',h:'Chapter II · CV'});
+toLeft();const PO=M.length;M.push({t:'portfolio',h:'Chapter III · Portfolio'},{t:'blank'});
+toLeft();const SL=M.length;M.push({t:'sale',h:'Chapter IV · For sale'},{t:'sale2',h:'Chapter IV · For sale'});
+toLeft();const CT=M.length;M.push({t:'contact',h:'Chapter V · Contact'},{t:'blank'});
+const PHL=[{t:'open',h:'III.i · Photography series',k:'III.i · Series 1',title:'Mountains No. 2',body:'Mountains No. 2 (2022) is a study of ancestral lineage, mapping the geography of Colombia onto the human body. The great mountain ranges and the Magdalena River find their echo in the body’s natural curves, hollows and veins. The series is a record of what Molina was given, and of what he will continue to give.'},{t:'sheet',h:'III.i · Photography series'}];
+for(let i=1;i<=8;i++)PHL.push({t:'piece',h:'III.i · Photography series',img:`mountains-0${i}.webp`,alt:`Mountains No. 2, photograph ${i}: close-up study of the body in low red light`,pl:`Mountains No. 2 · ${i} of 8`,cap:['Photograph, 2022']});
+if(PHL.length%2===1)PHL.push({t:'blank'});
+PHL.push({t:'open',h:'III.i · Photography series',k:'III.i · Series 2',title:'Hues',body:'Hues (2019) is a studio study of coloured light on the human body. Lit with saturated gels, each photograph traces how the curves and planes of the body bend a single colour into a range of hues, so that skin becomes a surface on which light is shaped, deepened and divided.'});PHL.push({t:'sheet',h:'III.i · Photography series'});
+for(let i=1;i<=7;i++)PHL.push({t:'piece',h:'III.i · Photography series',img:`hues-0${i}.webp`,alt:`Hues, photograph ${i}: figure lit in saturated pink, red and blue studio light`,pl:`Hues · ${i} of 7`,cap:['Photograph, 2019']});
+const PAL=[{t:'open',h:'III.ii · Painting series',k:'III.ii',title:'Painting series',body:'The paintings follow the Bubs: small, soft beings who stand in for the inner self. Childlike, innocent and endlessly malleable, they reveal what they feel through colour and composition rather than words, offering an almost pure, childlike view of emotion. The Bubs are beings of their own, growing up, setting out on adventures and learning as they go.'},{t:'sheet',h:'III.ii · Painting series'}];
+paint.forEach((p,i)=>PAL.push({t:'piece',h:'III.ii · Painting series',img:`painting-${p[0]}.webp`,alt:p[4],pl:`Plate ${i+1} of ${paint.length}`,cap:[`“${p[2]}”`,`Acrylic on canvas, ${p[1]}`,p[3]]}));
+const SCL=[{t:'open',h:'III.iii · Sculpture series',k:'III.iii',title:'Sculpture series',body:'Molina’s sculptures are an ongoing search for materials and textures that can carry the weight of the body. He uses wax, latex, foam and concrete as stand-ins for skin and flesh, choosing each for the way it can sag, crack, bruise or scar, so that physical trauma rises to the surface, where it can be seen and felt.'},{t:'sheet',h:'III.iii · Sculpture series'}];
+sculpt.forEach((s,i)=>SCL.push({t:'piece',h:'III.iii · Sculpture series',img:`sculpture-${s[0]}.webp`,alt:`${s[1]}: ${s[4]}`,pl:`Plate ${i+1} of ${sculpt.length}`,cap:[`“${s[1]}”`,`${s[2]}, ${s[3]}`],desc:s[5]}));
+[PHL,PAL,SCL].forEach(L=>{if(L.length%2===1)L.push({t:'blank'})});
+const SECS={photography:{prev:'mountains-01',n:'III.i',name:'Photography series',L:PHL,note:'Mountains No. 2 and Hues'},painting:{prev:'painting-01',n:'III.ii',name:'Painting series',L:PAL,note:'Nine paintings, 2020–2026'},sculpture:{prev:'sculpture-02',n:'III.iii',name:'Sculpture series',L:SCL,note:'Four sculptures, 2025–2026'}};
+const narrow=()=>window.matchMedia('(max-width: 760px)').matches;
+const mkSpreads=(L,cover)=>{if(narrow())return L.map((p,i)=>p.t==='blank'?null:[i]).filter(Boolean);const o=cover?[[0]]:[];for(let i=cover?1:0;i<L.length;i+=2)o.push(i+1<L.length?[i,i+1]:[i]);return o};
+const spreadIn=(S,n)=>{let i=S.findIndex(x=>x.includes(n));if(i<0)i=S.findIndex(x=>x[0]>n);return i<0?S.length-1:i};
+const spreadOf=n=>spreadIn(mkSpreads(M,true),n);
+const tocItems=[['About me','Biography and portrait',AB,0],['CV &amp; statement','Artist statement, education, exhibitions',CVP,0],['Portfolio','Three bodies of work',PO,0],['Photography','Mountains No. 2 and Hues','photography',1],['Painting','The Bubs, 2020–2026','painting',1],['Sculpture','Four works, 2025–2026','sculpture',1],['Originals','Nine paintings for sale',SL,0],['Contact','Email, Instagram and messages',CT,0]];
+const toc=[['I','About me',AB,0],['II','CV & artist statement',CVP,0],['III','Portfolio',PO,0],['III.i','Photography series','photography',1],['III.ii','Painting series','painting',1],['III.iii','Sculpture series','sculpture',1],['IV','For sale',SL,0],['V','Contact',CT,0]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const back='<button class="back" type="button" data-go="1" aria-label="Back to contents">↑ Contents</button>';
+const foot=EMAIL;
+const P2='His work grows out of relationships and the marks they leave behind: love, loss and trauma. Increasingly, Molina is turning that inquiry toward the body itself, exploring physical trauma and the ways lived experience is written onto skin and form.';
+const ex=[['2026','Haunted House V, group exhibition, Bread and Salt, San Diego, CA'],['2026','Annual Student Art Exhibition, group exhibition, San Diego State University, San Diego, CA'],['2025','Between Hands, student group exhibition, San Diego State University, San Diego, CA'],['2023','A Night at EQ, group exhibition, EQ, Barrio Logan, San Diego, CA'],['2023','That Loud Presents Art and Rec: A Consciousness of Cacophony of Color, group exhibition, Parks and Rec, San Diego, CA'],['2017','InnerG, group exhibition, Parks and Rec, San Diego, CA'],['2017','Weird Hues II, outdoor group exhibition, Barrio Logan, San Diego, CA']];
+const saleRows=(a,b)=>paint.slice(a,b).map(p=>`<div class="srow"><img src="thumb-painting-${p[0]}.webp" data-full="full-painting-${p[0]}.webp" data-cap="${esc(p[2]+' · Acrylic on canvas, '+p[1]+' · '+p[3]+' · '+p[5])}" width="64" height="64" decoding="async" alt="" loading="lazy"><div class="sinfo"><div class="stitle">${esc(p[2])}</div><div class="smeta">${p[1]} · ${p[3]}</div></div><div class="sbuy"><div class="sprice">${p[5]}</div><a href="mailto:${EMAIL}?subject=${encodeURIComponent('Purchase inquiry: '+p[2])}">Inquire</a></div></div>`).join('');
+function body(p,n){
+switch(p.t){
+case 'cover':return `<div style="position:absolute;top:16px;right:16px">${back}</div><div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:24px;padding-top:40px"><h1 style="font-size:44px;text-align:center">Camilo Molina</h1><img src="cover.webp" alt="Black and white paintings by Camilo Molina floating inside a grey circle" style="width:100%;display:block"><p class="kick" style="font-size:22px;letter-spacing:.06em">a portfolio</p><p style="margin:auto 0 0;align-self:flex-end;text-align:right;font:13px/1.5 'Courier Prime',monospace;color:var(--muted)">Camilo Molina<br>Multidisciplinary artist<br>${EMAIL}</p></div>`;
+case 'toc':{const it=(n,t,d,attr,cls)=>`<button type="button" class="ti ${cls||''}" ${attr}><span class="tn">${n}</span><span class="tt">${t}</span><span class="td">${d}</span></button>`;
+return `<div class="tocgrid2">${it('01','About me','Biography and portrait',`data-page="${AB}"`,'g-a')}${it('02','CV &amp; statement','Artist statement, education, exhibitions',`data-page="${CVP}"`,'g-b')}<div class="tport">${it('03','Portfolio','Three bodies of work',`data-page="${PO}"`)}<div class="tsubs">${it('03.1','Photography','Mountains No. 2 and Hues','data-sec="photography"','sub')}${it('03.2','Painting','The Bubs, 2020–2026','data-sec="painting"','sub')}${it('03.3','Sculpture','Four works, 2025–2026','data-sec="sculpture"','sub')}</div></div>${it('04','Originals','Nine paintings for sale',`data-page="${SL}"`,'g-c')}${it('05','Contact','Email, Instagram and messages',`data-page="${CT}"`,'g-d')}</div><div class="toctitle"><span>Table of</span><span>Contents</span></div>`;}
+case 'sheet':{const L=book().L;const ids=[];for(let i=n+1;i<L.length&&L[i].t!=='open';i++)if(L[i].t==='piece')ids.push(i);const c=ids.length<=4?2:ids.length===9||ids.length<=6?3:4;const big=c<=2;
+const out=ids.map(i=>{const q=L[i];return `<button type="button" class="sth" style="--c:${c}" data-jump="${i}" aria-label="${esc(q.pl)}"><img src="${big?q.img:'thumb-'+q.img}" alt="" loading="lazy" decoding="async"></button>`}).join('');
+return `<p class="kick">In this series</p><div class="sheetwrap"><div class="sheet">${out}</div></div><p style="margin:0;text-align:center;font-size:13px;color:var(--muted)">Tap a piece to go straight to it.</p>`;}
+case 'portfolio':return `<div class="opener pcenter" style="display:flex;flex-direction:column;gap:18px"><p class="kick">Chapter III</p><h2>Portfolio</h2><p style="margin:0;font-size:17px">Choose a series to open it.</p><div class="toc pf">${Object.entries(SECS).map(([k,v])=>`<button type="button" class="main" data-sec="${k}"><img class="pfimg" src="thumb-${v.prev}.webp" alt="" decoding="async"><span class="n">${v.n}</span><span class="t">${v.name}<br><span style="font-weight:400;font-size:14px;color:var(--muted)">${v.note}</span></span><span class="p">Open →</span></button>`).join('')}</div></div>`;
+case 'about':return `<p class="kick" style="text-align:center">Chapter I</p><div class="center"><img src="portrait.webp" alt="Portrait of Camilo Molina in a paint-stained apron" style="width:190px;aspect-ratio:3/4;object-fit:cover"><div><div style="font:400 26px 'Tenor Sans',sans-serif">Camilo Molina</div><div style="font:14px 'Courier Prime',monospace;color:var(--muted)">Multidisciplinary artist · Orlando, Florida</div></div><p>Camilo Molina is a multidisciplinary artist from Orlando, Florida, currently pursuing a BA in Studio Art at San Diego State University. Working across painting, sculpture and photography, he is committed to expanding his practice into new mediums and materials.</p></div>`;
+case 'about2':return `<div class="center" style="flex:1;justify-content:center;gap:22px"><img src="about-walk.webp" alt="Camilo Molina walking past two of his paintings" style="width:100%"><p>${P2}</p></div>`;
+case 'cv':return `<p class="kick">Chapter II</p><h2>CV</h2><div style="display:flex;flex-direction:column;gap:22px;margin-top:6px"><div><div style="font:400 20px 'Tenor Sans',sans-serif">Camilo Molina</div><div style="font-size:15px;color:var(--muted);line-height:1.6">San Diego, CA<br>${EMAIL}<br>Instagram: @${IG}</div></div><div class="cv"><h3>Education</h3><p><strong>BA, Studio Art</strong><br>San Diego State University, San Diego, CA<br>Expected Spring 2027</p></div><div class="cv"><h3>Awards and Honors</h3><p><strong>2026</strong> · Honorable Mention for <em>Foundation Block</em><br>Annual Student Art Exhibition, San Diego State University, San Diego, CA</p></div></div>`;
+case 'cv2':return `<p class="kick">Chapter II</p><h2>Exhibitions</h2><div class="cv" style="gap:12px;margin-top:6px">${ex.map(e=>{const k=e[1].indexOf(',');return `<p><strong>${e[0]}</strong> · <em>${e[1].slice(0,k)}</em>${e[1].slice(k)}</p>`}).join('')}</div>`;
+case 'stmt':return `<p class="kick">Chapter II</p><h2>Artist statement</h2><p style="margin:0;font-size:15.5px;line-height:1.65">My work explores the emotional weight of relationships: love, loss, trauma, and everything that lives in between. Working primarily in acrylic, I build bold, colourful, often monochromatic paintings that let a single feeling fill the whole surface. Texture is just as important to me as colour. I’m drawn to the tension between the smooth and the rough, from the skin-like softness of latex to the harshness of cement.</p><p style="margin:0;font-size:15.5px;line-height:1.65">Recently my practice has expanded into sculpture, where those emotions take physical form. I’ve begun treating feelings as something the body carries: guilt rendered as literal weight, and pain made visible, as in a piece responding to my own surgery for jejunal intussusception. Ultimately, I hope people meet my work the way they would meet another person: someone moving through life just as they are, carrying the same joys and wounds, and not so different from themselves.</p><p style="margin:0;text-align:right;font:14px 'Courier Prime',monospace;color:var(--muted)">Camilo Molina</p>`;
+case 'open':return `<div class="opener" style="display:flex;flex-direction:column;gap:18px"><p class="kick">${p.k}</p><h2>${p.title}</h2>${p.body?`<p style="margin:0;font-size:17px">${p.body}</p>`:''}${(p.subs||[]).map(s=>{const i=s.indexOf(' ');return `<p style="margin:0;font-size:18px"><span style="font-family:'Courier Prime',monospace;color:var(--violet)">${s.slice(0,i)}</span>${s.slice(i)}</p>`}).join('')}</div>`;
+case 'piece':return `<div class="plate${p.desc?' sm':''}"><img src="${p.img}" data-full="full-${p.img}" alt="${esc(p.alt)}" decoding="async"></div><div class="pl">${p.pl}</div><div class="cap">${p.cap.map(esc).join('<br>')}</div>${p.desc?`<p class="desc">${esc(p.desc)}</p>`:''}`;
+case 'contact':return `<div class="opener" style="display:flex;flex-direction:column;gap:18px"><p class="kick">Chapter V</p><h2>Contact</h2><p style="margin:0;font-size:17px">Commissions, shows, collaborations, or just to say hi.</p><div class="links"><a href="mailto:${EMAIL}"><span>Email</span><span>${EMAIL}</span></a><a href="https://instagram.com/${IG}"><span>Instagram</span><span>@${IG}</span></a></div><form id="msg" class="form" novalidate><label>Name<input name="name" type="text" autocomplete="name" required></label><label>Your email<input name="email" type="email" autocomplete="email" required></label><label>Message<textarea name="message" rows="4" required></textarea></label><button type="submit" class="send">Send message</button><p id="msgnote" class="note" role="status"></p></form></div>`;
+case 'blank':return '';
+case 'sale':return `<p class="kick">Chapter IV</p><h2>Originals</h2><p style="margin:0;font-size:16px">Original paintings, acrylic on canvas. Originals only, no prints. To purchase, tap Inquire and send a message.</p><div class="sale">${saleRows(0,4)}</div>`;
+case 'sale2':return `<p class="kick">Chapter IV</p><h2>Originals</h2><div class="sale">${saleRows(4,9)}</div><p style="margin:auto 0 0;font-size:14px;color:var(--muted)">Prices in US dollars.</p>`;
+}}
+let cur='main',s=0,lastFirst=0;
+const book=()=>cur==='main'?{L:M,S:mkSpreads(M,true),cover:true}:{L:SECS[cur].L,S:mkSpreads(SECS[cur].L,false),cover:false};
+const portBtn='<button class="back" type="button" data-port="1" aria-label="Back to Portfolio">↑ Portfolio</button>';
+function render(){
+const B=book();s=Math.max(0,Math.min(B.S.length-1,s));const ids=B.S[s];lastFirst=ids[0];
+document.getElementById('book').innerHTML=ids.map(n=>{const p=B.L[n];const left=B.cover?n%2===1:n%2===0;const side=ids.length===1?'s':(left?'l':'r');
+const bare=p.t==='cover'||p.t==='blank';const head=bare?'':`<div class="head"><span>${p.h}</span>${p.t==='toc'?'':(cur==='main'?back:portBtn)}</div>`;
+const num=cur==='main'?n:SECS[cur].n+' · '+(n+1);
+const ft=bare?'':`<div class="foot"><span class="num">${num}</span><button type="button" class="footmail" data-contact="1" aria-label="Go to the contact page">${foot}</button></div>`;
+return `<article class="page ${side}">${head}${body(p,n)}${ft}</article>`}).join('');
+const nx=B.S[s+1];if(nx)nx.forEach(n=>{const q=B.L[n];if(q&&q.img){const im=new Image();im.decoding='async';im.src=q.img}});
+document.getElementById('prev').disabled=cur==='main'&&s===0;document.getElementById('next').disabled=cur==='main'&&s===B.S.length-1;
+document.getElementById('where').textContent=cur==='main'?((ids[0]===0?'Cover':(ids.length>1?'Pages ':'Page ')+ids.join('–'))+' · '+(s+1)+' of '+B.S.length):(SECS[cur].name+' · '+(s+1)+' of '+B.S.length);
+}
+function show(c,n){cur=c;const B=book();s=Math.max(0,Math.min(B.S.length-1,n));render();const h=cur==='main'?'#p'+B.S[s][0]:'#'+cur;if(location.hash!==h)history.replaceState(null,'',h);window.scrollTo({top:0})}
+const toPort=()=>show('main',spreadOf(PO));
+function step(d){const B=book();if(cur!=='main'&&(s+d<0||s+d>=B.S.length))return toPort();show(cur,s+d)}
+const lb=document.getElementById('lb');
+function openLB(im){const cap=im.dataset.cap?null:im.closest('article').querySelector('.cap');document.getElementById('lbimg').src=im.dataset.full||im.src;document.getElementById('lbimg').alt=im.alt;document.getElementById('lbcap').textContent=im.dataset.cap||(cap?cap.innerText.replace(/\n+/g,' · '):'');lb.hidden=false;document.body.style.overflow='hidden';lb.querySelector('.lbx').focus()}
+function closeLB(){lb.hidden=true;document.body.style.overflow='';}
+document.addEventListener('click',e=>{if(!lb.hidden){if(e.target.closest('#lb')){closeLB();return}}const zi=e.target.closest('.plate img, .srow img');if(zi){openLB(zi);return}const jp=e.target.closest('[data-jump]');if(jp){show(cur,spreadIn(book().S,+jp.dataset.jump));return}const g=e.target.closest('[data-go]'),c=e.target.closest('[data-contact]'),pg=e.target.closest('[data-page]'),sc=e.target.closest('[data-sec]'),po=e.target.closest('[data-port]');
+if(g)show('main',spreadOf(+g.dataset.go));else if(c)show('main',spreadOf(CT));else if(sc)show(sc.dataset.sec,0);else if(po)toPort();else if(pg){e.preventDefault();show('main',spreadOf(+pg.dataset.page))}
+else if(e.target.closest('.page')&&!e.target.closest('a,button,input,textarea,label,form')){if(Date.now()-swiped<400)return;step(e.clientX>window.innerWidth/2?1:-1)}});
+document.addEventListener('submit',async e=>{if(e.target.id!=='msg')return;e.preventDefault();const f=e.target,note=document.getElementById('msgnote');const d={name:f.name.value.trim(),email:f.email.value.trim(),message:f.message.value.trim()};
+if(!d.name||!d.email||!d.message){note.textContent='Please fill in your name, email and message.';return}
+if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)){note.textContent='Please check your email address.';return}
+if(FORM_ENDPOINT){note.textContent='Sending…';try{const res=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)});if(res.ok){f.reset();note.textContent='Thank you, your message has been sent.'}else note.textContent='Sorry, that didn’t go through. Please email '+EMAIL+' directly.'}catch(_){note.textContent='Sorry, that didn’t go through. Please email '+EMAIL+' directly.'}return}
+const sub=encodeURIComponent('Portfolio message from '+d.name),bod=encodeURIComponent(d.message+'\n\n'+d.name+' ('+d.email+')');location.href='mailto:'+EMAIL+'?subject='+sub+'&body='+bod;note.textContent='Your email app should open with the message ready to send. If it doesn’t, write to '+EMAIL+'.'});
+let sx=0,sy=0,swiped=0;const bk=document.getElementById('book');
+bk.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+bk.addEventListener('touchend',e=>{if(e.target.closest('form'))return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5){swiped=Date.now();step(dx<0?1:-1)}},{passive:true});
+document.getElementById('prev').onclick=()=>step(-1);document.getElementById('next').onclick=()=>step(1);
+document.addEventListener('keydown',e=>{if(!lb.hidden){if(e.key==='Escape')closeLB();return}if(e.target.closest('input,textarea'))return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+const fromHash=()=>{const h=location.hash.slice(1);if(SECS[h])return[h,0];const m=h.match(/^p(\d+)$/);return['main',m?spreadOf(Math.min(+m[1],M.length-1)):0]};
+window.addEventListener('hashchange',()=>{const[c,n]=fromHash();cur=c;s=n;render()});
+{const[c,n]=fromHash();cur=c;s=n;render();}
+let wasNarrow=narrow();window.addEventListener('resize',()=>{if(narrow()===wasNarrow)return;wasNarrow=!wasNarrow;s=spreadIn(book().S,lastFirst);render()});
+}
+</script>
+</body>
+</html>
