@@ -66,8 +66,8 @@ h3{margin:0;font:700 14px 'Courier Prime',monospace;color:var(--violet)}
 .toctitle{margin-top:auto;padding-top:32px;display:flex;flex-direction:column;font-family:'Tenor Sans',sans-serif;text-transform:uppercase;line-height:1;letter-spacing:.01em}
 .toctitle span:first-child{font-size:30px}.toctitle span:last-child{font-size:clamp(44px,7vw,60px)}
 .tocgrid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;align-items:start;margin-top:8px}
-.tocgrid2 .g-a{grid-column:1;grid-row:1}.tocgrid2 .g-b{grid-column:1;grid-row:2}.tocgrid2 .g-c{grid-column:1;grid-row:3}.tocgrid2 .g-d{grid-column:1;grid-row:4}
-.tport{grid-column:2;grid-row:1/5;display:flex;flex-direction:column}
+.tocgrid2 .g-a{grid-column:1;grid-row:1}.tocgrid2 .g-b{grid-column:1;grid-row:2}.tocgrid2 .g-c{grid-column:1;grid-row:3}.tocgrid2 .g-d{grid-column:1;grid-row:4}.tocgrid2 .g-e{grid-column:1;grid-row:5}
+.tport{grid-column:2;grid-row:1/6;display:flex;flex-direction:column}
 .tport>.ti{width:100%}
 .tsubs{display:flex;flex-direction:column;margin-left:6px;padding-left:14px;border-left:1px solid var(--violet)}
 .tsubs .ti{width:100%;padding:11px 0}.tsubs .tt{font-size:17px}.tsubs .tn{font-size:13px}
@@ -145,10 +145,11 @@ const sculpt=[
 const M=[{t:'cover'},{t:'toc',h:'Camilo Molina · Contents'}];
 const toLeft=()=>{if(M.length%2===0)M.push({t:'blank'})};
 const AB=M.length;M.push({t:'about',h:'Chapter I · About me'},{t:'about2',h:'Chapter I · About me'});
-const CVP=M.length;M.push({t:'stmt',h:'Chapter II · Artist statement'},{t:'cv',h:'Chapter II · CV'},{t:'cv2',h:'Chapter II · CV'});
+const ST=M.length;M.push({t:'stmt',h:'Chapter II · Artist statement'});
 toLeft();const PO=M.length;M.push({t:'portfolio',h:'Chapter III · Portfolio'},{t:'blank'});
 toLeft();const SL=M.length;M.push({t:'sale',h:'Chapter IV · For sale'},{t:'sale2',h:'Chapter IV · For sale'});
-toLeft();const CT=M.length;M.push({t:'contact',h:'Chapter V · Contact'},{t:'blank'});
+toLeft();const CVP=M.length;M.push({t:'cv',h:'Chapter V · CV'},{t:'cv2',h:'Chapter V · CV'});
+toLeft();const CT=M.length;M.push({t:'contact',h:'Chapter VI · Contact'},{t:'blank'});
 const PHL=[{t:'open',h:'III.i · Photography series',k:'III.i · Series 1',title:'Mountains No. 2',body:'Mountains No. 2 (2022) is a study of ancestral lineage, mapping the geography of Colombia onto the human body. The great mountain ranges and the Magdalena River find their echo in the body’s natural curves, hollows and veins. The series is a record of what Molina was given, and of what he will continue to give.'},{t:'sheet',h:'III.i · Photography series'}];
 for(let i=1;i<=8;i++)PHL.push({t:'piece',h:'III.i · Photography series',img:`mountains-0${i}.webp`,alt:`Mountains No. 2, photograph ${i}: close-up study of the body in low red light`,pl:`Mountains No. 2 · ${i} of 8`,cap:['Photograph, 2022']});
 if(PHL.length%2===1)PHL.push({t:'blank'});
@@ -165,7 +166,7 @@ const mkSpreads=(L,cover)=>{if(narrow())return L.map((p,i)=>p.t==='blank'?null:[
 const spreadIn=(S,n)=>{let i=S.findIndex(x=>x.includes(n));if(i<0)i=S.findIndex(x=>x[0]>n);return i<0?S.length-1:i};
 const spreadOf=n=>spreadIn(mkSpreads(M,true),n);
 const tocItems=[['About me','Biography and portrait',AB,0],['CV &amp; statement','Artist statement, education, exhibitions',CVP,0],['Portfolio','Three bodies of work',PO,0],['Photography','Mountains No. 2 and Hues','photography',1],['Painting','The Bubs, 2020–2026','painting',1],['Sculpture','Four works, 2025–2026','sculpture',1],['Originals','Nine paintings for sale',SL,0],['Contact','Email, Instagram and messages',CT,0]];
-const toc=[['I','About me',AB,0],['II','CV & artist statement',CVP,0],['III','Portfolio',PO,0],['III.i','Photography series','photography',1],['III.ii','Painting series','painting',1],['III.iii','Sculpture series','sculpture',1],['IV','For sale',SL,0],['V','Contact',CT,0]];
+const toc=[['I','About me',AB,0],['II','Artist statement',ST,0],['III','Portfolio',PO,0],['III.i','Photography series','photography',1],['III.ii','Painting series','painting',1],['III.iii','Sculpture series','sculpture',1],['IV','For sale',SL,0],['V','CV',CVP,0],['VI','Contact',CT,0]];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const back='<button class="back" type="button" data-go="1" aria-label="Back to contents">↑ Contents</button>';
 const foot=EMAIL;
@@ -176,7 +177,7 @@ function body(p,n){
 switch(p.t){
 case 'cover':return `<div style="position:absolute;top:16px;right:16px">${back}</div><div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:24px;padding-top:40px"><h1 style="font-size:44px;text-align:center">Camilo Molina</h1><img src="cover.webp" alt="Black and white paintings by Camilo Molina floating inside a grey circle" style="width:100%;display:block"><p class="kick" style="font-size:22px;letter-spacing:.06em">a portfolio</p><p style="margin:auto 0 0;align-self:flex-end;text-align:right;font:13px/1.5 'Courier Prime',monospace;color:var(--muted)">Camilo Molina<br>Multidisciplinary artist<br>${EMAIL}</p></div>`;
 case 'toc':{const it=(n,t,d,attr,cls)=>`<button type="button" class="ti ${cls||''}" ${attr}><span class="tn">${n}</span><span class="tt">${t}</span><span class="td">${d}</span></button>`;
-return `<div class="tocgrid2">${it('01','About me','Biography and portrait',`data-page="${AB}"`,'g-a')}${it('02','CV &amp; statement','Artist statement, education, exhibitions',`data-page="${CVP}"`,'g-b')}<div class="tport">${it('03','Portfolio','Three bodies of work',`data-page="${PO}"`)}<div class="tsubs">${it('03.1','Photography','Mountains No. 2 and Hues','data-sec="photography"','sub')}${it('03.2','Painting','The Bubs, 2020–2026','data-sec="painting"','sub')}${it('03.3','Sculpture','Four works, 2025–2026','data-sec="sculpture"','sub')}</div></div>${it('04','Originals','Nine paintings for sale',`data-page="${SL}"`,'g-c')}${it('05','Contact','Email, Instagram and messages',`data-page="${CT}"`,'g-d')}</div><div class="toctitle"><span>Table of</span><span>Contents</span></div>`;}
+return `<div class="tocgrid2">${it('01','About me','Biography and portrait',`data-page="${AB}"`,'g-a')}${it('02','Artist statement','In his own words',`data-page="${ST}"`,'g-b')}<div class="tport">${it('03','Portfolio','Three bodies of work',`data-page="${PO}"`)}<div class="tsubs">${it('03.1','Photography','Mountains No. 2 and Hues','data-sec="photography"','sub')}${it('03.2','Painting','The Bubs, 2020–2026','data-sec="painting"','sub')}${it('03.3','Sculpture','Four works, 2025–2026','data-sec="sculpture"','sub')}</div></div>${it('04','Originals','Nine paintings for sale',`data-page="${SL}"`,'g-c')}${it('05','CV','Education, awards, exhibitions',`data-page="${CVP}"`,'g-d')}${it('06','Contact','Email, Instagram and messages',`data-page="${CT}"`,'g-e')}</div><div class="toctitle"><span>Table of</span><span>Contents</span></div>`;}
 case 'sheet':{const L=book().L;const ids=[];for(let i=n+1;i<L.length&&L[i].t!=='open';i++)if(L[i].t==='piece')ids.push(i);const c=ids.length<=4?2:ids.length===9||ids.length<=6?3:4;const big=c<=2;
 const out=ids.map(i=>{const q=L[i];return `<button type="button" class="sth" style="--c:${c}" data-jump="${i}" aria-label="${esc(q.pl)}"><img src="${big?q.img:'thumb-'+q.img}" alt="" loading="lazy" decoding="async"></button>`}).join('');
 return `<p class="kick">In this series</p><div class="sheetwrap"><div class="sheet">${out}</div></div><p style="margin:0;text-align:center;font-size:13px;color:var(--muted)">Tap a piece to go straight to it.</p>`;}
